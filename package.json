@@ -2,6 +2,14 @@
   "name": "project-status-design",
   "version": "1.0.0",
   "description": "Shared design (HTML/CSS/JS) for Project status pages. Design code only, no project data.",
-  "files": ["app.js", "app.css", "shell.html"],
-  "license": "UNLICENSED"
+  "files": [
+    "app.js",
+    "app.css",
+    "shell.html"
+  ],
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/M5md-m5md/project-status-design.git"
+  }
 }

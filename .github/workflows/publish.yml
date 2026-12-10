@@ -17,10 +17,10 @@ jobs:
           registry-url: https://registry.npmjs.org
       - name: Set version from run number
         run: npm version "1.0.${GITHUB_RUN_NUMBER}" --no-git-tag-version
-      - name: Publish to npm
-        run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish to npm (Trusted Publishing, no token)
+        run: |
+          npm install -g npm@latest
+          npm publish --access public
       - name: Wait for npm, refresh CDN, check what pages get
         run: |
           V=$(node -p "require('./package.json').version")
