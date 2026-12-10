@@ -35,6 +35,8 @@ Top level: `updated` (ISO), optional `title`, `items`, `tasks`, `roadmap`, `ques
 - Re-read status.json right before every write and merge. Several sessions write it; never write from a stale copy.
 - Bump top-level `updated` and the item's `updated` on every change.
 - Auto-complete: when work finishes in chat or a thread, mark its task and item done in the same turn. Add tasks when work starts.
+- Lifecycle: "Claude made it" is NOT done. Work moves running -> check (the person needs to review, approve or decide) -> done only when they have approved it or the outcome is fully finished. When a deliverable is ready, set its item to check and add a review task (e.g. "Review and finalize <X>", state now) without being asked.
+- Next steps: when an item becomes done, add the obvious follow-on tasks right away (hand-off, approval, testing, going live, sharing, telling the team), so the Tasks list always shows what comes next. Never leave a finished item with no next step unless the work is truly closed.
 - Thread sync: when an item is done, resolve its thread in the same turn; when a thread starts or reopens, set its item to running.
 - On each wake, read the page's db collections with `db_list` on the page slug: `resolved` (set item done + resolve thread, unless the item's updated is newer), `answers` (record answer), `requests` (start the prompt), `movesdone` (mark task done), `replies` (act on the reply, then update the item promptly).
 - When an answer asks for more options, add a NEW open question id.
