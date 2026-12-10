@@ -21,10 +21,18 @@ jobs:
         run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      - name: Refresh CDN cache
+      - name: Wait for npm, refresh CDN, check what pages get
         run: |
-          sleep 20
+          V=$(node -p "require('./package.json').version")
+          for i in $(seq 1 40); do
+            L=$(npm view project-status-design version 2>/dev/null || true)
+            [ "$L" = "$V" ] && break
+            echo "npm still processing ($L), waiting"; sleep 30
+          done
           for f in app.js app.css; do
             curl -fsS "https://purge.jsdelivr.net/npm/project-status-design@1/$f" || true
             curl -fsS "https://purge.jsdelivr.net/npm/project-status-design@latest/$f" || true
           done
+          sleep 15
+          echo "Published $V. CDN now serves:"
+          curl -fsS "https://cdn.jsdelivr.net/npm/project-status-design@1/app.css" | head -1
