@@ -57,7 +57,7 @@ const items = () => arr(data.items).filter(i => i && i.id).map(view);
 function btns(it, inDlg){
   const b = [];
   if (!inDlg) b.push(it.state === "check" ? `<button type="button" class="p" data-reply="${esc(it.id)}">Reply</button>` : `<button type="button" data-reply="${esc(it.id)}">View</button>`);
-  if (it.state !== "done") b.push(`<button type="button" class="ok" data-res="${esc(it.id)}"${db ? "" : " disabled"}>Resolve</button>`);
+  if (it.state === "check") b.push(`<button type="button" class="ok" data-res="${esc(it.id)}"${db ? "" : " disabled"}>Resolve</button>`);
   else if (it.byYou && res[it.id]) b.push(`<button type="button" data-undo="${esc(it.id)}">Undo resolve</button>`);
   const th = safe(it.thread); if (th) b.push(`<a class="btn" href="${esc(th)}" target="_blank" rel="noopener">Open thread</a>`);
   const r = inDlg && it.result && safe(it.result.url); if (r) b.push(`<a class="btn" href="${esc(r)}" target="_blank" rel="noopener">${esc(it.result.label || "Open result")}</a>`);
@@ -200,11 +200,11 @@ function fillDlg(){
   $("ds").textContent = (it.byYou ? "Resolved by you" : NAMES[it.state] || "Running") + (it.updated ? " · " + ago(it.updated) : "");
   const sm = arr(it.summary).length ? it.summary : [it.line, it.detail].filter(Boolean);
   const hap = it.happening ? `<p>${esc(it.happening)}</p>` : `<ul>${sm.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
-  const r = reps[it.id], open = it.state !== "done";
+  const r = reps[it.id], open = it.state !== "done", run = it.state === "running";
   const ops = arr(it.options);
   $("dbody").innerHTML = `<div class="sec"><h5>What's happening</h5>${hap}</div>` +
     (it.ask ? `<div class="sec ask"><h5>What we need from you</h5><p>${esc(it.ask)}</p></div>` : "") +
-    (open ? `<div class="sec"><h5>Your reply</h5>${r ? `<p class="ans">You replied: ${esc(r.text)}</p>` : ""}${ops.length ? `<div class="ropts">${ops.map((o, i) => `<button type="button" class="opt${o.recommended ? " recd" : ""}" data-ropt="${i}"${db || cm ? "" : " disabled"}><b>${esc(o.label)}${o.recommended ? `<span class="rec">Recommended</span>` : ""}</b></button>`).join("")}</div>` : ""}<textarea class="pt" id="rt" aria-label="My own reply" placeholder="My own reply" style="min-height:84px"></textarea><div class="links"><button type="button" class="p" id="rsend">Send reply</button></div></div>` : "");
+    (open ? `<div class="sec"><h5>${run ? "Interrupt with a reply" : "Your reply"}</h5>${r ? `<p class="ans">You replied: ${esc(r.text)}</p>` : ""}${ops.length ? `<div class="ropts">${ops.map((o, i) => `<button type="button" class="opt${o.recommended ? " recd" : ""}" data-ropt="${i}"${db || cm ? "" : " disabled"}><b>${esc(o.label)}${o.recommended ? `<span class="rec">Recommended</span>` : ""}</b></button>`).join("")}</div>` : ""}<textarea class="pt" id="rt" aria-label="My own reply" placeholder="${run ? "This stops the running work and tells Claude what to change" : "My own reply"}" style="min-height:84px"></textarea><div class="links"><button type="button" class="p" id="rsend">${run ? "Interrupt and send" : "Send reply"}</button></div></div>` : "");
   $("da").innerHTML = btns(it, true);
 }
 async function sendReply(text, closes){
@@ -216,7 +216,8 @@ async function sendReply(text, closes){
   if (wasCheck && tab === "overview") setTab("work"); else render();
   setTimeout(() => { const el = document.querySelector(".card.moved"); if (el) el.scrollIntoView({block:"center", behavior:"smooth"}); }, 60);
   setTimeout(() => { flashId = null; }, 1800);
-  notify(`Reply on “${it.title}”: ${text}`, wasCheck ? `Moved to ${dest}.` : "Reply sent.");
+  const run = it.state === "running";
+  notify(run ? `Interrupt “${it.title}”: stop the running work and do this instead: ${text}` : `Reply on “${it.title}”: ${text}`, wasCheck ? `Moved to ${dest}.` : run ? "Interrupt sent." : "Reply sent.");
   try { await put("replies/" + it.id, reps[it.id]); } catch (e) { if (prev) reps[it.id] = prev; else delete reps[it.id]; render(); }
 }
 function toast(msg, id){
