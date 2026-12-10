@@ -20,7 +20,7 @@ jobs:
       - name: Publish to npm (Trusted Publishing, no token)
         run: |
           npm install -g npm@latest
-          npm publish --access public
+          npm publish --access public --provenance=false
       - name: Wait for npm, refresh CDN, check what pages get
         run: |
           V=$(node -p "require('./package.json').version")

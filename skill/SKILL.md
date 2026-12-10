@@ -7,7 +7,7 @@ description: Set up or keep current a Project status page in any project, using 
 
 The page design is shared and maintained centrally. It is published as the public npm package `project-status-design`. Every page loads `https://cdn.jsdelivr.net/npm/project-status-design@1/app.js` and `app.css` each time it opens, so design updates arrive automatically. Each project keeps its own data in `/mnt/project-files/project-status/status.json`, which the page reads live.
 
-Design changes are not made from here. If the person asks to change the look or layout, tell them design changes go to the design owner, Muhammad Albaloshi.
+Design changes are not made from here. If the person asks to change the look or layout, tell them design changes go to whoever shared this skill with them.
 
 ## Set up a project's page
 

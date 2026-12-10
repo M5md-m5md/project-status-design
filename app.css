@@ -2,7 +2,7 @@
 /* VOICE: calm, quiet, plain words; a colleague's one-glance update.
    IDEA: frosted glass panes laid over a soft lit desk: each pane holds one kind of thing.
    PICTURE: the roadmap strip with a glowing "you are here" node, then the cards.
-   COLOUR and TYPE: Majlis off-white, deep teal ink, green as the only accent; system SF stack like the app.
+   COLOUR and TYPE: soft off-white, deep teal ink, green as the only accent; system SF stack like the app.
    LAYOUT: two columns above 900px (work left, questions/files/activity right); one column below. */
 :root{color-scheme:light dark;
 --bg:light-dark(#F2F2EE,#0B1412);--glass:light-dark(rgba(255,255,253,.62),rgba(22,34,31,.58));--glass2:light-dark(rgba(255,255,253,.42),rgba(30,44,40,.5));
