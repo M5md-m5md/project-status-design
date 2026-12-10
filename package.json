@@ -1,0 +1,7 @@
+{
+  "name": "project-status-design",
+  "version": "1.0.0",
+  "description": "Shared design (HTML/CSS/JS) for Project status pages. Design code only, no project data.",
+  "files": ["app.js", "app.css", "shell.html"],
+  "license": "UNLICENSED"
+}

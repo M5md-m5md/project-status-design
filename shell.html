@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project status</title>
+<meta name="claude:search" content="A calm, Apple-style project status board in frosted glass, one centered column. The Roadmap tab shows a milestone strip and a vertical task timeline (done above a Now marker, in progress at it, next below) with Start and Done buttons on the right. Tabs for Work, Questions, Files and Activity. Like a personal mission control.">
+<script>
+/* The design (app.css, app.js) loads from the shared package on every open; this page's own copy is the fallback. */
+window.PS_CDN = "https://cdn.jsdelivr.net/npm/project-status-design@1/";
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = PS_CDN + "app.css";
+  l.onerror = () => { const f = document.createElement("link"); f.rel = "stylesheet"; f.href = "app.css"; document.head.appendChild(f); };
+  document.head.appendChild(l); }
+</script>
+</head>
+<body>
+<div id="ps-root"></div>
+<script type="application/json" id="ps-seed">{"updated": "", "items": [], "questions": [], "roadmap": [], "files": [], "activity": [], "tasks": []}</script>
+<script>
+{ let used = false; const load = (src, fb) => { const e = document.createElement("script"); e.src = src;
+    e.onerror = () => { if (fb && !used) { used = true; load(fb); } }; document.body.appendChild(e); };
+  load(PS_CDN + "app.js", "app.js"); }
+</script>
+</body>
+</html>
