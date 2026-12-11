@@ -28,7 +28,7 @@ const ICON = {
   start: sv('<path d="M5 21V4M5 4h11l-2 3.5 2 3.5H5"/>')
 };
 const allTasks = () => arr(data.tasks).concat(arr(data.next)).filter(n => n && n.id);
-let data = SEED, files = null, db = null, cm = null, pathOk = null, live = false, lastRev = null;
+let data = SEED, files = null, db = null, cm = null, pathOk = null, live = false, lastRev = null; let checkedAt = null;
 let res = {}, ans = {}, reqs = {}, reps = {}, mdone = {}, startId = null, tab = "overview", doneOpen = false, ansOpen = false, topicF = "all", picks = {}, openId = null, editQ = null, undoId = null, tmr = null;
 
 function ago(iso){
@@ -169,7 +169,8 @@ function render(){
   $("feed").innerHTML = (todays.length ? `<div class="tlh">Today</div><ul class="tl">${todays.map(tItem).join("")}</ul>` : "") + (earlier.length ? `<div class="tlh">Earlier</div><ul class="tl">${earlier.map(tItem).join("")}</ul>` : "") || `<div class="empty">No activity yet.</div>`;
 
   const w = data.updated ? "Updated " + ago(data.updated) : "";
-  $("when").textContent = live ? w : (w ? w + " · saved copy" : "Saved copy");
+  $("when").textContent = live && checkedAt ? "Live · checked " + ago(checkedAt) : (w ? w + " · saved copy" : "Saved copy");
+  $("when").title = data.updated ? "Last change " + ago(data.updated) : "";
   if (openId) { const dr = $("rt") ? $("rt").value : null; fillDlg(); if (dr && $("rt")) $("rt").value = dr; }
   if (editQ && $("qa") && document.activeElement !== $("qa")) $("qa").focus();
 }
@@ -342,7 +343,7 @@ async function load(){
   if (!files) return;
   for (const p of pathOk ? [pathOk] : PATHS){
     try {
-      const r = await files.read(p); pathOk = p; live = true;
+      const r = await files.read(p); pathOk = p; live = true; checkedAt = new Date().toISOString();
       if (r.revision !== lastRev){ lastRev = r.revision; const j = JSON.parse(new TextDecoder().decode(r.bytes)); if (j && Array.isArray(j.items)) data = j; }
       render(); return;
     } catch (e) {
